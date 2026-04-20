@@ -72,7 +72,6 @@ void insertMap(HashMap * map, char * key, void * value)
     }
 
     long index = hash(key, map->capacity);
-    long start = index;
 
     while(map->buckets[index] != NULL)
     {
