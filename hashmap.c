@@ -121,8 +121,14 @@ Pair * searchMap(HashMap * map,  char * key)
 // No elimine el par, sólo invalídelo asignando NULL a la clave (pair->key=NULL). 
 // Recuerde actualizar la variable size.
 
-void eraseMap(HashMap * map,  char * key) {    
-
+void eraseMap(HashMap * map,  char * key)
+{    
+    Pair *pair = searchMap(map, key);
+    if(pair != NULL)
+    {
+        pair->key = NULL;
+        map->size--;
+    }
 
 }
 
@@ -130,13 +136,29 @@ void eraseMap(HashMap * map,  char * key) {
 // Pair * nextMap(HashMap * map) retorna el siguiente Pair del arreglo buckets a partir índice current. 
 // Recuerde actualizar el índice.
 
-Pair * firstMap(HashMap * map) {
-
+Pair * firstMap(HashMap * map)
+{
+    for(long i = 0 ; i < map->capacity ; i++)
+    {
+        if(map->buckets[i] != NULL && map->buckets[i]->key != NULL)
+        {
+            map->current = i;
+            return map->buckets[i];
+        }
+    }
     return NULL;
 }
 
-Pair * nextMap(HashMap * map) {
-
+Pair * nextMap(HashMap * map)
+{
+    for(long i = map->current + 1 ; i < map->capacity ; i++)
+    {
+        if(map->buckets[i] != NULL && map->buckets[i]->key != NULL)
+        {
+            map->current = i;
+            return map->buckets[i];
+        }
+    }
     return NULL;
 }
 
