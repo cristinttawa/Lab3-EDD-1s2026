@@ -21,3 +21,14 @@ Fri Apr 17 07:33:22 PM UTC 2026:
  tests:  3|6
 total_score: 10/60
 4b99ebc
+Mon Apr 20 02:27:01 AM UTC 2026: 
+ hashmap.c | 36 +++++++++++++++++++++++++++++++++---
+ 1 file changed, 33 insertions(+), 3 deletions(-)
+Compilation failed
+In file included from test.c:5:
+hashmap.c: In function ‘insertMap’:
+hashmap.c:75:10: error: unused variable ‘start’ [-Werror=unused-variable]
+   75 |     long start = index;
+      |          ^~~~~
+cc1: all warnings being treated as errors
+eb76988

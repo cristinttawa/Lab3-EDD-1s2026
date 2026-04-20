@@ -44,8 +44,15 @@ int is_equal(void* key1, void* key2){
 // Esta función crea una variable de tipo HashMap, inicializa el arreglo de buckets con casillas nulas, inicializa el resto de variables y retorna el mapa. 
 // Inicialice el índice current a -1.
 
-HashMap * createMap(long capacity) {
-    return NULL;
+HashMap * createMap(long capacity)
+{
+    HashMap *map = (HashMap*) malloc(sizeof(HashMap));
+    map->buckets = (Pair**) calloc(capacity, sizeof(Pair*));
+    map->size = 0;
+    map->capacity = capacity;
+    map->current = -1;
+    
+    return map;
 }
 
 // 2. Implemente la función void insertMap(HashMap * map, char * key, void * value). 
@@ -57,8 +64,31 @@ HashMap * createMap(long capacity) {
 //    c - Ingrese el par en la casilla que encontró.
 // No inserte claves repetidas. Recuerde que el arreglo es circular. Recuerde actualizar la variable size.
 
-void insertMap(HashMap * map, char * key, void * value) {
+void insertMap(HashMap * map, char * key, void * value)
+{
+    if((double) map->size / map->capacity >= 0.7)
+    {
+        enlarge(map);
+    }
 
+    long index = hash(key, map->capacity);
+    long start = index;
+
+    while(map->buckets[index] != NULL)
+    {
+        if(map->buckets[index]->key != NULL && is_equal(map->buckets[index]->key, key))
+        {
+            return;
+        }
+        
+        if(map->buckets[index]->key == NULL) break;
+
+        index = (index + 1) % map->capacity;
+
+        map->buckets[index] = createPair(key, value);
+        map->size++;
+        map->current = index;
+    }
 }
 
 // 3. Implemente la función Pair * searchMap(HashMap * map, char * key), la cual retorna el Pair asociado a la clave ingresada. 
