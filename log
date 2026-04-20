@@ -50,3 +50,22 @@ Mon Apr 20 02:39:06 AM UTC 2026:
  tests:  16|1
 total_score: 50/60
 f6f760b
+Mon Apr 20 02:46:21 AM UTC 2026: 
+ hashmap.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+Compilation failed
+In file included from test.c:5:
+hashmap.c: In function ‘enlarge’:
+hashmap.c:187:26: error: ‘old’ undeclared (first use in this function)
+  187 |     for(long i = 0 ; i < old capacity ; i++)
+      |                          ^~~
+hashmap.c:187:26: note: each undeclared identifier is reported only once for each function it appears in
+hashmap.c:187:29: error: expected ‘;’ before ‘capacity’
+  187 |     for(long i = 0 ; i < old capacity ; i++)
+      |                             ^~~~~~~~~
+      |                             ;
+hashmap.c:181:10: error: unused variable ‘old_capacity’ [-Werror=unused-variable]
+  181 |     long old_capacity = map->capacity;
+      |          ^~~~~~~~~~~~
+cc1: all warnings being treated as errors
+d1c0203
